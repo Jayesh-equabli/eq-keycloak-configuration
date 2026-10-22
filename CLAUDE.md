@@ -167,8 +167,12 @@ identity-service's `Constants.InstanceAccessAttributes`.
   ALTERNATIVE ones makes Keycloak ignore the alternatives, so the browser flow is rebuilt as `browser-equabli`
   (README step 5: layout and the manual admin-console steps). Never put the
   check inside the forms / Conditional 2FA sub-flow.
-- LOG_ONLY logs `[instance-access] LOG_ONLY would deny ...` and lets the user in; ENFORCE shows an error page and
-  records an `access_denied` login event.
+- LOG_ONLY logs `[instance-access] LOG_ONLY would deny (<reason>) ...` and lets the user in; ENFORCE shows an error
+  page and records an `access_denied` login event with detail `reason`.
+- Product sites (client attribute `productCode`): the list checked is `productClientIds`. Two denial reasons:
+  `product_not_subscribed` — the user's client is in `instanceClientIds` but not `productClientIds` → "Your organization
+  is not subscribed to <productName>" (client attribute `productName`, else the code); `instance_denied` — anything
+  else → the generic message. identity-service's code-exchange check returns the same wording; keep them in step.
 
 ## Conventions
 

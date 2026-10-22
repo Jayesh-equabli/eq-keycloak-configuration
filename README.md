@@ -101,13 +101,16 @@ client needs the `realm-management` **`view-clients`** role. Only the forwarder 
 the client's Valid Redirect URIs — the Home URL does not, because Keycloak redirects to the forwarder
 and identity-service issues the final 302.
 
-> **New-realm gotcha:** when duplicating the browser flow for a new realm, check the config (gear
-> icon) on the **User session count limiter** execution that precedes the password form. If it was
-> copied with a stale/leftover session-limit config (or one meant for a different realm), it can
-> reject every login *before* the password form ever renders — with a generic
-> `AuthenticationFlowException` in the server log and no useful client-facing error, which looks like
-> a flow-binding or SPI problem but isn't. Leave it unconfigured (as in the working reference realm)
-> unless you actually want a session cap.
+> **New-realm gotcha:** when building the browser flow for a new realm, check the config (gear
+> icon) on the **User session count limiter** execution that precedes the password form. It must
+> **have** a config (step 8 values): with no config Keycloak (26.x) throws `INTERNAL_ERROR`
+> ("No configuration found of 'User Session Count Limiter'"), which the ALTERNATIVE `equabli-forms`
+> sub-flow swallows, so the password form never renders. The flow then ends without a user and the
+> log shows only `KC-SERVICES0013: Failed authentication: AuthenticationFlowException` at
+> `AuthenticationProcessor.authenticateOnly` plus a `LOGIN_ERROR` `invalid_user_credentials` event with
+> `userId="null"` on the authorization GET. A stale or wrong config copied from another realm can also
+> reject every login. If you don't want a session cap, remove the limiter step instead of leaving it
+> unconfigured.
 
 ## Instance access check
 

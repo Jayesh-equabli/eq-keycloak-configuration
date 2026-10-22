@@ -115,6 +115,12 @@ public final class IdentityServiceConstants {
      */
     public static final String CLIENT_ATTR_PRODUCT_CLIENT_IDS = "productClientIds";
     /**
+     * Client attribute: display name of {@link #CLIENT_ATTR_PRODUCT_CODE} (e.g. {@code Collect}) shown when the user's
+     * client is not subscribed to it; the code is shown when unset. Set through identity-service
+     * ({@code PUT /users/instances/keycloak-client}).
+     */
+    public static final String CLIENT_ATTR_PRODUCT_NAME = "productName";
+    /**
      * User attribute (multi-valued): the {@code data.client.client_id}s the user holds an enabled
      * {@code auth.map_principle_instance} grant for. Kept in sync by identity-service — never edit by hand.
      */
