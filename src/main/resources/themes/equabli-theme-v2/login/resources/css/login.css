@@ -1,0 +1,365 @@
+:root {
+  --equabli-coral: #ff7765;
+  --equabli-coral-hover: #fe1e00;
+  --equabli-navy: #1B2A4A;
+  --equabli-gray-border: #D7D7D7;
+  --equabli-gray-text: #8A8A8A;
+  --equabli-bg: #F4F4F4;
+}
+
+html,
+body,
+body.login-pf,
+.login-pf-page {
+  background: var(--equabli-bg) !important;
+  background-image: none !important;
+}
+
+.login-pf-page::before,
+.login-pf-page::after,
+body::before,
+body::after {
+  display: none !important;
+  content: none !important;
+}
+
+.login-pf-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#kc-header,
+#kc-header-wrapper {
+  display: none !important;
+}
+
+.card-pf {
+  background: #ffffff;
+  border: 2px solid var(--equabli-coral);
+  border-radius: 5px;
+  box-shadow: 0px 0px 14px -5px #000;
+  padding: 2rem;
+  width: 450px;
+  max-width: 90vw;
+}
+
+#kc-content-wrapper {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  width: auto;
+  max-width: none;
+}
+
+/* Top wordmark, injected via the "header" section */
+.equabli-brand-top {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--equabli-navy);
+  margin-bottom: 2rem;
+}
+
+/* Inner coral-bordered card that wraps the form */
+.equabli-card {
+  border: 2px solid var(--equabli-coral);
+  border-radius: 5px;
+  padding: 20px 30px;
+}
+
+.equabli-card-title {
+  color: var(--equabli-coral);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 20px;
+}
+
+.equabli-form-group {
+  margin-bottom: 16px;
+}
+
+.equabli-input {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  line-height: 2.5rem;
+  padding: 0 10px;
+  border: 1px solid var(--equabli-gray-border);
+  border-radius: 2px;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.equabli-input::placeholder {
+  color: var(--equabli-gray-text);
+}
+
+.equabli-input:focus {
+  border-color: var(--equabli-coral);
+}
+
+.equabli-input:-webkit-autofill,
+.equabli-input:-webkit-autofill:hover,
+.equabli-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+  -webkit-text-fill-color: #333333;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.equabli-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #c0392b;
+}
+
+.equabli-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.equabli-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #555;
+}
+
+.equabli-forgot a {
+  color: var(--equabli-navy);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.equabli-forgot a:hover {
+  color: var(--equabli-coral);
+  text-decoration: underline;
+}
+
+.equabli-recaptcha-wrapper {
+  background: #f4f4f4;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.equabli-form-buttons {
+  margin-top: 4px;
+}
+
+.equabli-btn-login {
+  width: 100%;
+  padding: 5px 20px;
+  background: var(--equabli-coral);
+  border: none;
+  border-radius: 2px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.equabli-btn-login:hover {
+  background-color: var(--equabli-coral-hover) !important;
+}
+
+.equabli-social {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.equabli-social ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.equabli-social-link {
+  color: var(--equabli-navy);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* Message text and link button on the error and info pages */
+.equabli-info-text {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.equabli-btn-link {
+  display: block;
+  padding: 8px 20px;
+  background: var(--equabli-coral);
+  border-radius: 2px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.equabli-btn-link:hover,
+.equabli-btn-link:focus {
+  background: var(--equabli-coral-hover);
+  color: #ffffff;
+}
+
+/* Bottom logo mark, injected via the "form" section after the card */
+.equabli-brand-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.equabli-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+#kc-registration,
+#kc-info {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #555;
+}
+
+#kc-registration a {
+  color: var(--equabli-navy);
+  font-weight: 500;
+}
+
+/* ============================================================
+   GENERIC OVERRIDES — apply branding to every default Keycloak
+   page we haven't built a custom .ftl for (reset password,
+   register, update password, OTP setup, error pages, etc.)
+   These target Keycloak's stock form classes directly.
+   ============================================================ */
+
+#kc-page-title,
+.instruction {
+  color: var(--equabli-coral);
+}
+
+.instruction {
+  color: #555;
+  font-size: 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+label,
+.control-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 14px;
+  color: #333;
+}
+
+input.form-control,
+select.form-control,
+textarea.form-control,
+.pf-c-form-control {
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 2.5rem;
+  padding: 0 10px;
+  border: 1px solid var(--equabli-gray-border) !important;
+  border-radius: 2px !important;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease;
+}
+
+input.form-control:focus,
+.pf-c-form-control:focus {
+  border-color: var(--equabli-coral) !important;
+}
+
+.btn.btn-primary,
+.btn-primary.btn-block,
+input[type="submit"].btn-primary,
+.pf-c-button.pf-m-primary {
+  width: 100%;
+  padding: 5px 20px;
+  background-color: var(--equabli-coral) !important;
+  border-color: var(--equabli-coral) !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+  font-weight: 600;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.btn.btn-primary:hover,
+.btn-primary.btn-block:hover,
+.pf-c-button.pf-m-primary:hover {
+  background-color: var(--equabli-coral-hover) !important;
+  border-color: var(--equabli-coral-hover) !important;
+}
+
+#kc-form-options a,
+#kc-form-options span a,
+a {
+  color: var(--equabli-navy);
+}
+
+#kc-form-options a:hover,
+a:hover {
+  color: var(--equabli-coral);
+}
+
+/* ============================================================
+   LOADING SPINNER — recolor Keycloak's built-in loader
+   (covers PatternFly spinner, Bootstrap spinner-border,
+   and any generic .loading-indicator element)
+   ============================================================ */
+
+.pf-c-spinner,
+.spinner-border,
+.loading-indicator,
+#kc-loading,
+.kc-loading {
+  color: var(--equabli-coral) !important;
+  border-color: var(--equabli-coral) transparent var(--equabli-coral) transparent !important;
+}
+
+.pf-c-spinner::before,
+.pf-c-spinner::after,
+.spinner-border::before,
+.spinner-border::after {
+  border-color: var(--equabli-coral) transparent var(--equabli-coral) transparent !important;
+}
+
+.pf-c-spinner svg,
+#kc-loading svg,
+.kc-loading svg {
+  fill: var(--equabli-coral) !important;
+}
+
+/* Fallback: if the spinner is an inline SVG/PNG with a hardcoded
+   blue fill that CSS color/fill can't override, this desaturates
+   and re-tints it toward coral. Safe to remove if not needed. */
+.kc-loading img,
+#kc-loading img {
+  filter: grayscale(1) sepia(1) hue-rotate(-20deg) saturate(4);
+}

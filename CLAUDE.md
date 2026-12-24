@@ -174,6 +174,26 @@ identity-service's `Constants.InstanceAccessAttributes`.
   is not subscribed to <productName>" (client attribute `productName`, else the code); `instance_denied` — anything
   else → the generic message. identity-service's code-exchange check returns the same wording; keep them in step.
 
+### Login themes
+
+Two login themes live in `src/main/resources/themes`. A realm picks one under **Realm settings -> Themes -> Login theme**:
+
+- `equabli-theme`: the original, used by the existing realms. Don't change it for a feature; it hits every realm at once.
+- `equabli-theme-v2`: a standalone copy with the idle restart below and working branded error / info pages. Realms are
+  switched to it one at a time; roll back by selecting `equabli-theme` again.
+
+They are **not** loaded from this jar (no `META-INF/keycloak-themes.json`). They are deployed from the
+`eq-deployment-actions` repo (`softwares/keycloakx`) as ConfigMaps (`keycloak-theme`, `keycloak-theme-v2`) whose files are
+mounted **one by one** (`extraVolumeMounts` in each environment's `customization-keycloakx.yaml`) under
+`/opt/keycloak/themes/<theme>/login/`. A new file needs a ConfigMap key and a mount in every environment. subPath mounts
+only change after a pod restart, which affects all realms on the server.
+
+`equabli-theme-v2/login/resources/js/idle-restart.js` (loaded by `login.ftl` only) sends a login left open for 25 minutes
+back to its site, so Cloudflare Access and identity-service issue a new OAuth `state`; Keycloak itself restarts a
+timed-out login with the old one. The site is the origin of `redirect_uri`, so new clients need no theme change. Behind
+Cloudflare Access it is the Keycloak client's Home URL (none set = no restart). Keep the 25 minutes below the realm's
+Login timeout.
+
 ## Conventions
 
 - **All constants go in `IdentityServiceConstants`** — base URL, static paths, env-var names,
